@@ -94,7 +94,7 @@ button {
   gap: 0.5rem;
   min-height: 2.75rem;
   padding: 0 1.25rem;
-  background-color: var(--color-accent-dark);
+  background-color: var(--color-accent);
   color: white;
   border: none;
   border-radius: var(--radius);
