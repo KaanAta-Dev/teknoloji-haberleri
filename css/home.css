@@ -1,1 +1,86 @@
-/*===== Manşet · Arama · Kategori filtreleri · Haber kartları · Durum mesajları =====*/
+/*===== Ana sayfa stilleri =====*/
+
+/*===== Haber Bölümü =====*/
+
+.news {
+  padding-block: 2rem;
+}
+.news h2 {
+  margin-bottom: 1.25rem;
+}
+
+/*===== Arama =====*/
+
+.search {
+  max-width: 28rem;
+  margin-bottom: 1rem;
+}
+.search input {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  transition: border-color 0.2s ease;
+}
+.search input:focus {
+  border-color: var(--color-accent);
+}
+.search input::placeholder {
+  color: var(--color-text-muted);
+}
+
+/*===== Kategori filtreleri =====*/
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+.filters__btn {
+  min-height: 2.5rem;
+  padding: 0 1rem;
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+.filters__btn:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+.filters__btn[aria-pressed="true"] {
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+  color: #ffffff;
+}
+
+/*===== Haber ızgarası =====*/
+
+.news-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+  gap: 1.5rem;
+}
+
+/*===== Durum mesajları =====*/
+
+.status {
+  color: var(--color-text-muted);
+  padding-block: 2rem;
+  text-align: center;
+}
+.status:empty {
+  display: none;
+}
+.status--error {
+  color: #b91c1c;
+}
