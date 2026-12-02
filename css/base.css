@@ -9,6 +9,7 @@
   --color-text-muted: #5b6472;
   --color-accent: #2563eb;
   --color-accent-dark: #1d4ed8;
+  --color-accent-soft: #dbeafe;
   --color-border: #e5e7eb;
   --font-body: "Inter", system-ui, sans-serif;
   --font-heading: "Manrope", system-ui, sans-serif;
@@ -93,7 +94,7 @@ button {
   gap: 0.5rem;
   min-height: 2.75rem;
   padding: 0 1.25rem;
-  background-color: var(--color-accent);
+  background-color: var(--color-accent-dark);
   color: white;
   border: none;
   border-radius: var(--radius);
@@ -104,6 +105,18 @@ button {
 .btn:hover {
   background-color: var(--color-accent-dark);
   color: white;
+}
+
+/*===== Etiketler =====*/
+
+.tag {
+  display: inline-block;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  background-color: var(--color-accent-soft);
+  color: var(--color-accent-dark);
+  font-size: 0.75rem;
+  font-weight: 600;
 }
 
 /*===== Erişilebilirlik =====*/
