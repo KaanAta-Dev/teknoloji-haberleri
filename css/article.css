@@ -61,6 +61,15 @@
   font-size: 1.125rem;
   line-height: 1.75;
 }
+.article__content h2 {
+  font-size: 1.375rem;
+  margin-top: 0.75rem;
+}
+.article__content ul {
+  padding-left: 1.25rem;
+  display: grid;
+  gap: 0.5rem;
+}
 
 /*===== Kaynak ve paylaş =====*/
 
