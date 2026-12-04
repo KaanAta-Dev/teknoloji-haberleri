@@ -5,6 +5,16 @@ import { getNews } from "./news.js";
 const statusEl = document.querySelector(".status");
 const gridEl = document.querySelector(".news-grid");
 const featuredEl = document.querySelector(".featured .container");
+const featuredSection = document.querySelector(".featured");
+const filtersEl = document.querySelector(".filters");
+const searchForm = document.querySelector(".search");
+const searchInput = document.querySelector("#search-input");
+
+let allNews = [];
+const state = {
+  category: "tumu",
+  query: "",
+};
 
 const dateFormatter = new Intl.DateTimeFormat("tr-TR", {
   day: "numeric",
@@ -14,6 +24,15 @@ const dateFormatter = new Intl.DateTimeFormat("tr-TR", {
 
 function formatDate(isoDate) {
   return dateFormatter.format(new Date(`${isoDate}T00:00:00`));
+}
+
+function normalize(text) {
+  return text
+    .toLocaleLowerCase("tr")
+    .replaceAll("ı", "i")
+    .replaceAll("â", "a")
+    .replaceAll("î", "i")
+    .replaceAll("û", "u");
 }
 
 function createCard(item) {
@@ -43,6 +62,27 @@ function createCard(item) {
 
 function renderNews(list) {
   gridEl.innerHTML = list.map(createCard).join("");
+}
+
+function applyFilters() {
+  const isFiltering = state.category !== "tumu" || state.query !== "";
+  featuredSection.hidden = isFiltering;
+
+  const results = allNews.filter((item) => {
+    if (!isFiltering && item.featured) return false;
+
+    const matchesCategory =
+      state.category === "tumu" || item.category === state.category;
+    const matchesQuery = normalize(`${item.title} ${item.summary}`).includes(
+      state.query,
+    );
+
+    return matchesCategory && matchesQuery;
+  });
+
+  renderNews(results);
+  statusEl.textContent =
+    results.length === 0 ? "Aramanıza uygun haber bulunamadı." : "";
 }
 
 function createFeatured(item) {
@@ -77,11 +117,11 @@ async function init() {
   try {
     const news = await getNews();
     statusEl.textContent = "";
-    const featured = news.find((item) => item.featured);
-    const others = news.filter((item) => !item.featured);
 
+    allNews = news;
+    const featured = news.find((item) => item.featured);
     featuredEl.innerHTML = createFeatured(featured);
-    renderNews(others);
+    applyFilters();
   } catch (error) {
     statusEl.textContent =
       "Haberler yüklenemedi. Bağlantınızı kontrol edip tekrar deneyin.";
@@ -97,5 +137,26 @@ async function init() {
     console.error(error);
   }
 }
+
+filtersEl.addEventListener("click", (event) => {
+  const button = event.target.closest(".filters__btn");
+  if (!button) return;
+
+  for (const btn of filtersEl.querySelectorAll(".filters__btn")) {
+    btn.setAttribute("aria-pressed", String(btn === button));
+  }
+
+  state.category = button.dataset.category;
+  applyFilters();
+});
+
+searchInput.addEventListener("input", () => {
+  state.query = normalize(searchInput.value.trim());
+  applyFilters();
+});
+
+searchForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+});
 
 init();
