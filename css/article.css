@@ -1,1 +1,89 @@
-/*===== Haber başlığı · Kapak görseli · Haber içeriği · Kaynak · Benzer haberler =====*/
+/*===== Haber sayfası stilleri =====*/
+
+/*===== Sayfa =====*/
+
+.article-page {
+  padding-block: 2rem;
+}
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-weight: 600;
+  text-decoration: none;
+  margin-bottom: 1rem;
+}
+.back-link:hover {
+  text-decoration: underline;
+}
+.article {
+  max-width: 46rem;
+  margin-inline: auto;
+}
+
+/*===== Haber başlığı =====*/
+
+.article__header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+.article__meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+}
+.article__summary {
+  font-size: 1.2rem;
+  color: var(--color-text-muted);
+}
+
+/*===== Kapak görseli =====*/
+
+.article__image {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: var(--radius);
+  margin-bottom: 2rem;
+}
+
+/*===== Haber içeriği =====*/
+
+.article__content {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  font-size: 1.125rem;
+  line-height: 1.75;
+}
+
+/*===== Kaynak ve paylaş =====*/
+
+.article__footer {
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--color-border);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+.article__source {
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+}
+
+/*===== Benzer haberler =====*/
+
+.related {
+  margin-top: 4rem;
+}
+.related h2 {
+  margin-bottom: 1.25rem;
+}
