@@ -12,6 +12,7 @@
   font-weight: 600;
   text-decoration: none;
   margin-bottom: 1rem;
+  margin-left: max(0px, (100% - 46rem) / 2);
 }
 .back-link:hover {
   text-decoration: underline;

@@ -5,6 +5,9 @@
 .featured {
   padding-top: 2rem;
 }
+.featured .container:empty {
+  min-height: 29rem;
+}
 .featured__card {
   position: relative;
   display: grid;
@@ -60,6 +63,9 @@
   font-size: 1.05rem;
 }
 @media (min-width: 768px) {
+  .featured .container:empty {
+    min-height: 24rem;
+  }
   .featured__card {
     grid-template-columns: 3fr 2fr;
   }
