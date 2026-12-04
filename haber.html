@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Teknoloji Haberleri'nde haberin tüm ayrıntıları"
+    />
+    <title>Haber | Teknoloji Haberleri</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📰</text></svg>"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Manrope:wght@600;800&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/layout.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/article.css" />
+    <script type="module" src="js/main.js"></script>
+    <script type="module" src="js/article.js"></script>
+  </head>
+  <body>
+    <a href="#ana-icerik" class="skip-link">İçeriğe atla</a>
+    <header class="site-header">
+      <div class="container site-header__inner">
+        <a href="index.html" class="logo">Teknoloji Haberleri</a>
+        <nav id="site-nav" class="site-nav">
+          <ul class="site-nav__list">
+            <li><a href="index.html">Ana Sayfa</a></li>
+            <li><a href="hakkimizda.html">Hakkımızda</a></li>
+          </ul>
+        </nav>
+        <button
+          type="button"
+          class="menu-toggle"
+          aria-label="Menü"
+          aria-controls="site-nav"
+          aria-expanded="false"
+        >
+          ☰
+        </button>
+      </div>
+    </header>
+    <main id="ana-icerik">
+      <div class="container article-page">
+        <a href="index.html" class="back-link">← Tüm haberler</a>
+        <p class="status" aria-live="polite">Haber yükleniyor...</p>
+        <article class="article">
+          <header class="article__header">
+            <p class="article__meta">
+              <span class="tag">Mobil</span>
+              <time datetime="2026-11-17">17 Kasım 2026</time>
+              <span class="article__reading-time">1 dk okuma</span>
+            </p>
+            <h1 class="article__title">
+              Xiaomi 18 Pro serisi bugün Paris'te tanıtılıyor
+            </h1>
+            <p class="article__summary">
+              Xiaomi, 18 Pro ve 18 Pro Max modellerini Paris'te düzenlenen
+              etkinlikle küresel pazara sunuyor.
+            </p>
+          </header>
+          <img
+            src="images/haber-2.webp"
+            alt="Karanlık bir zemin üzerinde duran, arka yüzü görünen modern bir akıllı telefon"
+            class="article__image"
+            width="1200"
+            height="675"
+            fetchpriority="high"
+          />
+          <div class="article__content">
+            <p>
+              Xiaomi'nin yeni amiral gemisi serisi 18 Pro ve 18 Pro Max, 17
+              Kasım'da Paris'te yerel saatle 14.00'te başlayan etkinlikle dünya
+              pazarına tanıtılıyor.
+            </p>
+            <p>
+              Telefonların teknik özellikleri ve fiyatları etkinlikte
+              netleşecek. Serinin, kasım ayının yoğun akıllı telefon takviminin
+              en dikkat çeken lansmanlarından biri olması bekleniyor.
+            </p>
+            <p>
+              Etkinlik sonrasında açıklanan ayrıntılarla bu haberi
+              güncelleyeceğiz.
+            </p>
+          </div>
+          <footer class="article__footer">
+            <p class="article__source">
+              Kaynak:
+              <a
+                href="https://gadgets.beebom.com/news/all-upcoming-phones-launching-this-week-november-16-november-22"
+                >Beebom</a
+              >
+            </p>
+            <button type="button" class="btn share-btn">Paylaş</button>
+          </footer>
+        </article>
+        <section class="related" aria-labelledby="related-title">
+          <h2 id="related-title">Benzer haberler</h2>
+          <div class="news-grid"></div>
+        </section>
+      </div>
+      <noscript>
+        <p>
+          Haberi görmek için tarayıcınızda JavaScript'in açık olması gerekiyor.
+        </p>
+      </noscript>
+    </main>
+    <footer class="site-footer">
+      <div class="container">© 2026 Teknoloji Haberleri</div>
+    </footer>
+  </body>
+</html>
